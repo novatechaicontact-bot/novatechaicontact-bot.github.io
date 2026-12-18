@@ -18,7 +18,8 @@
 :root[data-theme="dark"]{--bg:#0a111e;--card:#111b2e;--text:#e8edf5;--muted:#93a1b8;--accent:#7fa8e6;--accent-text:#0a111e;--line:#22314b;--warm:#5fc0d1;color-scheme:dark}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:900px;margin:0 auto}
-header{padding:18px 0;border-bottom:1px solid var(--line)}
+header{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav a{margin-left:14px;text-decoration:none}
 .brand{font-family:var(--serif);font-weight:700;font-size:1.2rem}
 .hero{padding:52px 0 36px}
 h1,h2,h3{font-family:var(--serif)}
@@ -45,7 +46,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 <body>
 
 <div class="wrap">
-  <header><span class="brand">NovaTech AI</span></header>
+  <header><span class="brand">NovaTech AI</span><nav><a href="index.html">Sites web</a><a href="reservations.html">Réservations</a></nav></header>
 
   <div class="hero">
     <h1>Un site clair pour votre commerce, où que vous soyez.</h1>
@@ -88,6 +89,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
       </div>
     </div>
     <p class="small" style="margin-top:14px">Prix de lancement indicatifs, au choix en francs CFA ou en euros. Le nom de domaine et les frais éventuels de tiers sont facturés au coût réel, avec votre accord écrit. Un devis écrit et gratuit précède toute commande.</p>
+  </section>
+
+  <section>
+    <h2>Nouveau : les réservations en ligne</h2>
+    <p>Vos clients réservent à toute heure et vous retrouvez chaque demande dans un tableau clair. <a href="reservations.html">Découvrir le système de réservation</a></p>
   </section>
 
   <section>
