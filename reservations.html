@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réservations en ligne | NovaTech AI</title>
+<meta name="description" content="NovaTech AI met en place un système de réservation en ligne pour restaurants, salons de coiffure, barbiers, hôtels et boutiques. Devis gratuit.">
+<style>
+:root{
+  --bg:#f3f6fa; --card:#ffffff; --text:#0f1b2d; --muted:#556177;
+  --accent:#0d2b52; --accent-text:#ffffff; --line:#d9e0ea; --warm:#1f7a8c;
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0a111e;--card:#111b2e;--text:#e8edf5;--muted:#93a1b8;--accent:#7fa8e6;--accent-text:#0a111e;--line:#22314b;--warm:#5fc0d1;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0a111e;--card:#111b2e;--text:#e8edf5;--muted:#93a1b8;--accent:#7fa8e6;--accent-text:#0a111e;--line:#22314b;--warm:#5fc0d1;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;margin:0;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+header{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--text);text-decoration:none}
+nav a{margin-left:14px;text-decoration:none}
+.hero{padding:52px 0 36px}
+h1,h2,h3{font-family:var(--serif)}
+h1{font-size:clamp(1.8rem,5.5vw,2.7rem);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+.lead{color:var(--muted);font-size:1.1rem;max-width:58ch;margin:0 0 22px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:1.5rem;margin:0 0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;box-shadow:0 1px 2px rgba(13,43,82,.06)}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.small{color:var(--muted);font-size:.9rem;margin:0}
+ol{padding-left:20px;margin:0}
+li{margin-bottom:8px}
+a{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">NovaTech AI</a>
+    <nav><a href="index.html">Sites web</a><a href="reservations.html">Réservations</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Des réservations qui se gèrent toutes seules.</h1>
+    <p class="lead">NovaTech AI met en place pour votre commerce un système de réservation en ligne : vos clients réservent à toute heure, vous retrouvez chaque demande dans un tableau clair et vous confirmez en un geste.</p>
+    <a class="btn" href="https://wa.me/23564061737">Demander un devis gratuit sur WhatsApp</a>
+  </div>
+
+  <section>
+    <h2>Ce que vous obtenez</h2>
+    <div class="grid">
+      <div class="card"><h3>Un formulaire simple</h3><p class="small">Vos clients indiquent leur nom, la date, l'heure et le nombre de personnes, depuis leur téléphone.</p></div>
+      <div class="card"><h3>Un tableau de suivi</h3><p class="small">Chaque demande arrive automatiquement dans une feuille de calcul : à confirmer, confirmée ou annulée.</p></div>
+      <div class="card"><h3>Une confirmation claire</h3><p class="small">C'est vous qui confirmez. Le client reçoit ensuite un message de confirmation.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pour quels commerces</h2>
+    <p>Restaurants, salons de coiffure, barbiers, hôtels et boutiques qui prennent des rendez-vous ou des réservations.</p>
+  </section>
+
+  <section>
+    <h2>Comment ça se passe</h2>
+    <ol>
+      <li>Vous nous écrivez sur WhatsApp ou par e-mail.</li>
+      <li>Nous discutons de vos horaires et de la façon dont vous prenez vos réservations.</li>
+      <li>Nous vous envoyons un devis écrit et gratuit. Rien n'est commencé avant votre accord écrit.</li>
+      <li>Nous installons le système et vous montrons comment l'utiliser.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="card">
+      <p style="margin:0">WhatsApp : <a href="https://wa.me/23564061737">+235 64 06 17 37</a></p>
+      <p style="margin:6px 0 0">E-mail : novatechai.contact@gmail.com</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>NovaTech AI est un projet en phase de lancement. Les mentions légales seront ajoutées dès l'immatriculation de l'activité.</p>
+    <p>Pour ne plus être contacté, écrivez « STOP » au numéro ou à l'adresse ci-dessus.</p>
+  </footer>
+</div>
+</body>
+</html>
