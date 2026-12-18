@@ -2,88 +2,116 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NovaTech AI – réservation en ligne et sites web pour commerces</title>
-<meta name="description" content="NovaTech AI : un projet de réservation en ligne pour restaurants et de création de sites web pour commerces. Démonstration gratuite et sans engagement.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NovaTech AI sites pour commerces</title>
+<meta name="description" content="NovaTech AI crée des sites simples pour restaurants, salons de coiffure, barbiers, hôtels et boutiques. Exemple gratuit, sans engagement.">
 <style>
+/* Direction : classique, bleu marine et gris-bleu clair, titres à empattements. */
 :root{
-  --bg:#faf8f4; --card:#ffffff; --text:#1a2233; --muted:#5a6272;
-  --accent:#1b2f5b; --accent-text:#ffffff; --line:#e4dfd3;
+  --bg:#f3f6fa; --card:#ffffff; --text:#0f1b2d; --muted:#556177;
+  --accent:#0d2b52; --accent-text:#ffffff; --line:#d9e0ea; --warm:#1f7a8c;
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0f1524; --card:#172036; --text:#ebeef5; --muted:#9ba6bd; --accent:#9db4e8; --accent-text:#0f1524; --line:#26324d; }
+  :root:not([data-theme="light"]){--bg:#0a111e;--card:#111b2e;--text:#e8edf5;--muted:#93a1b8;--accent:#7fa8e6;--accent-text:#0a111e;--line:#22314b;--warm:#5fc0d1;color-scheme:dark}
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px}
-header{padding:20px 0;border-bottom:1px solid var(--line)}
-.brand{font-weight:700;font-size:1.15rem;letter-spacing:.2px}
-.hero{padding:56px 0 40px}
-h1,h2,.brand{font-family:Georgia,'Times New Roman',serif}
-h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;margin:0 0 16px}
-.lead{font-size:1.1rem;color:var(--muted);max-width:60ch;margin:0 0 24px}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}
-section{padding:32px 0}
-h2{font-size:1.4rem;margin:0 0 16px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{margin:0 0 8px;font-size:1.1rem}
-.card p{margin:0;color:var(--muted)}
+:root[data-theme="dark"]{--bg:#0a111e;--card:#111b2e;--text:#e8edf5;--muted:#93a1b8;--accent:#7fa8e6;--accent-text:#0a111e;--line:#22314b;--warm:#5fc0d1;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.2rem}
+.hero{padding:52px 0 36px}
+h1,h2,h3{font-family:var(--serif)}
+h1{font-size:clamp(1.8rem,5.5vw,2.7rem);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+.lead{color:var(--muted);font-size:1.1rem;max-width:58ch;margin:0 0 22px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:1.5rem;margin:0 0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;box-shadow:0 1px 2px rgba(13,43,82,.06)}
+.card h3{margin:0 0 4px;font-size:1.15rem}
+.price{font-size:1.5rem;font-weight:700;margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem;margin:0}
+.card ul{padding-left:18px;margin:12px 0 0}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--warm);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin:0}
 ol{padding-left:20px;margin:0}
 li{margin-bottom:8px}
-.note{color:var(--muted);font-size:.95rem}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.9rem}
 a{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="brand">NovaTech AI</span></div></header>
 
-<main class="wrap">
+<div class="wrap">
+  <header><span class="brand">NovaTech AI</span></header>
+
   <div class="hero">
-    <h1>Des réservations plus simples pour votre restaurant, un site web clair pour votre commerce.</h1>
-    <p class="lead">NovaTech AI est un projet qui aide les restaurants à recevoir des demandes de réservation sans décrocher pendant le service, et les commerces à avoir un site web professionnel.</p>
-    <a class="btn" href="#contact">Demander une démonstration gratuite</a>
+    <h1>Un site clair pour votre commerce, où que vous soyez.</h1>
+    <p class="lead">NovaTech AI crée des sites simples pour les restaurants, salons de coiffure, barbiers, hôtels et boutiques : votre présentation, vos horaires, votre adresse et un moyen de vous joindre en un geste.</p>
+    <a class="btn" href="https://wa.me/23564061737">Demander un exemple gratuit sur WhatsApp</a>
   </div>
 
   <section>
-    <h2>Nos services</h2>
+    <h2>Pour quels commerces</h2>
+    <ul class="chips">
+      <li>Restaurants</li><li>Salons de coiffure</li><li>Barbiers</li><li>Hôtels</li><li>Boutiques</li>
+    </ul>
+    <p class="small" style="margin-top:12px">En France, en Afrique et ailleurs en français.</p>
+  </section>
+
+  <section>
+    <h2>Trois offres</h2>
     <div class="grid">
       <div class="card">
-        <h3>Réservation en ligne pour restaurants</h3>
-        <p>Le client remplit un formulaire simple et reçoit un accusé de réception. Vous recevez la demande et vous la confirmez vous-même : rien n'est confirmé automatiquement.</p>
+        <h3>Essentiel</h3>
+        <p class="small">Pour être trouvé et joint facilement</p>
+        <p class="price">120 000 FCFA</p>
+        <p class="small">soit environ 183 € · puis 12 000 FCFA (18 €) par mois</p>
+        <ul><li>Une page : présentation, horaires, adresse</li><li>Bouton WhatsApp</li><li>Lisible sur téléphone</li></ul>
       </div>
       <div class="card">
-        <h3>Création de sites web</h3>
-        <p>Un site clair, lisible sur téléphone, avec vos horaires, votre adresse et vos coordonnées. Pour restaurants, salons de coiffure, barbiers, hôtels et boutiques.</p>
+        <span class="tag">Le plus choisi</span>
+        <h3>Confort</h3>
+        <p class="small">Pour montrer le lieu et recevoir des demandes</p>
+        <p class="price">200 000 FCFA</p>
+        <p class="small">soit environ 305 € · puis 20 000 FCFA (30 €) par mois</p>
+        <ul><li>Tout l'Essentiel</li><li>Galerie de photos</li><li>Formulaire de demande</li><li>2 modifications par mois</li></ul>
+      </div>
+      <div class="card">
+        <h3>Premium</h3>
+        <p class="small">Pour un commerce qui reçoit beaucoup de demandes</p>
+        <p class="price">360 000 FCFA</p>
+        <p class="small">soit environ 549 € · puis 32 000 FCFA (49 €) par mois</p>
+        <ul><li>Tout le Confort</li><li>Réservation ou demande confirmée par le commerce</li><li>Nom de domaine propre</li><li>4 modifications par mois</li></ul>
       </div>
     </div>
+    <p class="small" style="margin-top:14px">Prix de lancement indicatifs, au choix en francs CFA ou en euros. Le nom de domaine et les frais éventuels de tiers sont facturés au coût réel, avec votre accord écrit. Un devis écrit et gratuit précède toute commande.</p>
   </section>
 
   <section>
     <h2>Comment ça se passe</h2>
     <ol>
-      <li>Vous nous contactez, ou nous vous proposons une démonstration.</li>
-      <li>Nous vous montrons un exemple adapté à votre activité, gratuitement et sans engagement.</li>
-      <li>Si cela vous convient, nous convenons ensemble du contenu et des conditions par écrit.</li>
+      <li>Vous nous écrivez sur WhatsApp ou par e-mail.</li>
+      <li>Nous vous montrons un exemple gratuit, fait avec les informations publiques de votre commerce.</li>
+      <li>Si cela vous plaît, nous convenons du contenu et du prix par écrit, avant tout paiement.</li>
+      <li>Vous payez selon votre pays (virement, Airtel Money, Moov Money ou espèces) et vous recevez un reçu.</li>
     </ol>
   </section>
 
-  <section id="contact">
+  <section>
     <h2>Contact</h2>
     <div class="card">
-      <p>Démonstration gratuite de 20 minutes, sans engagement et sans paiement, avec des données fictives.</p>
-      <p style="margin-top:12px">E-mail : <a href="mailto:novatechai.contact@gmail.com">novatechai.contact@gmail.com</a></p>
-      <p>WhatsApp : <a href="https://wa.me/23564061737">+235 64 06 17 37</a></p>
+      <p style="margin:0">WhatsApp : <a href="https://wa.me/23564061737">+235 64 06 17 37</a></p>
+      <p style="margin:6px 0 0">E-mail : novatechai.contact@gmail.com</p>
     </div>
   </section>
-</main>
 
-<footer>
-  <div class="wrap">
+  <footer>
     <p>NovaTech AI est un projet en phase de lancement. Les mentions légales seront ajoutées dès l'immatriculation de l'activité.</p>
-    <p>Pour ne plus être contacté, écrivez « STOP » à l'adresse ci-dessus.</p>
-  </div>
-</footer>
+    <p>Pour ne plus être contacté, écrivez « STOP » au numéro ou à l'adresse ci-dessus.</p>
+  </footer>
+</div>
 </body>
 </html>
