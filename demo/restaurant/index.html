@@ -20,7 +20,7 @@ nav a{margin-left:14px;color:var(--accent);text-decoration:none}
 h1,h2,h3{font-family:var(--serif)}
 h1{font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.12;margin:0 0 12px;text-wrap:balance}
 .lead{color:var(--muted);font-size:1.1rem;max-width:54ch;margin:0 0 20px}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:600;border:0;font-size:1rem;cursor:pointer;min-height:48px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:600;border:0;font-size:1rem;cursor:pointer;min-height:48px;font-family:inherit}
 section{padding:30px 0;border-top:1px solid var(--line)}
 h2{font-size:1.45rem;margin:0 0 14px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -32,7 +32,8 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);min-height:48px}
 textarea{min-height:90px}
 .two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-#out{margin-top:14px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:none}
+#out{margin-top:14px;padding:14px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:none}
+#out pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;margin:12px 0 0;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.9rem}
 a{color:var(--accent)}
 </style>
@@ -94,17 +95,30 @@ a{color:var(--accent)}
   var f=document.getElementById('f'),out=document.getElementById('out'),dt=document.getElementById('date');
   var t=new Date();
   dt.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  function btn(label,href,blank){var a=document.createElement('a');a.className='btn';a.style.margin='4px 8px 4px 0';a.textContent=label;a.href=href;if(blank){a.target='_blank';a.rel='noopener'}out.appendChild(a);return a}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var g=function(i){return document.getElementById(i).value.trim()};
     var nom=g('nom'),tel=g('tel'),date=g('date'),heure=g('heure'),pers=g('pers'),note=g('note');
     out.style.display='block';
+    out.textContent='';
     if(!nom||!tel||!date){out.textContent='Merci de remplir le nom, le téléphone et la date.';return}
-    var u='harbaadam901',d='gmail.com';
+    var to='harbaadam901'+'@'+'gmail.com';
     var sujet='Demande de réservation : '+nom+', '+date+' à '+heure;
     var corps=['Nouvelle demande de réservation (démonstration)','Nom : '+nom,'Téléphone : '+tel,'Date : '+date,'Heure : '+heure,'Personnes : '+pers,'Message : '+(note||'-')].join('\n');
-    out.textContent='Votre demande est prête. Votre messagerie va s’ouvrir : envoyez le message pour terminer. Le restaurant vous confirmera ensuite la réservation.';
-    window.location.href='mailto:'+u+'@'+d+'?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);
+    var p=document.createElement('p');p.style.margin='0 0 8px';
+    p.textContent='Votre demande est prête. Choisissez comment l’envoyer au restaurant :';
+    out.appendChild(p);
+    btn('Ouvrir Gmail','https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps),true);
+    btn('Ouvrir ma messagerie','mailto:'+to+'?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps),false);
+    var b=document.createElement('button');b.type='button';b.className='btn';b.style.margin='4px 0';b.textContent='Copier le message';
+    var full='À : '+to+'\nObjet : '+sujet+'\n\n'+corps;
+    b.addEventListener('click',function(){
+      try{navigator.clipboard.writeText(full).then(function(){b.textContent='Copié'},function(){b.textContent='Copie impossible'})}catch(x){b.textContent='Copie impossible'}
+    });
+    out.appendChild(b);
+    var pre=document.createElement('pre');pre.textContent=full;out.appendChild(pre);
+    out.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
 })();
 </script>
