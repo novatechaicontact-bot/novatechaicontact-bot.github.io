@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<title>Studio Exemple | Salon de coiffure (site de démonstration)</title>
+<meta name='description' content='Site de démonstration NovaTech AI : présentation d’un salon de coiffure avec tarifs, horaires et prise de rendez-vous.'>
+<style>
+:root{--bg:#f7f4f6;--card:#ffffff;--text:#241a22;--muted:#6a5a66;--accent:#7a2e5c;--accent-text:#ffffff;--line:#e5dae1;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--bg:#161015;--card:#201820;--text:#f4eaf1;--muted:#baa6b4;--accent:#e6a3cb;--accent-text:#161015;--line:#392c37;color-scheme:dark}}
+:root[data-theme='dark']{--bg:#161015;--card:#201820;--text:#f4eaf1;--muted:#baa6b4;--accent:#e6a3cb;--accent-text:#161015;--line:#392c37;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto}
+.demo{background:var(--card);border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:.9rem;color:var(--muted)}
+header{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.3rem}
+nav a{margin-left:14px;color:var(--accent);text-decoration:none}
+.hero{padding:44px 0 30px}
+h1,h2,h3{font-family:var(--serif)}
+h1{font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.12;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--muted);font-size:1.1rem;max-width:54ch;margin:0 0 20px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:600;min-height:48px;font-size:1rem}
+section{padding:30px 0;border-top:1px solid var(--line)}
+h2{font-size:1.45rem;margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.card h3{margin:0 0 4px;font-size:1.1rem}
+.small{color:var(--muted);font-size:.92rem;margin:0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.9rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class='wrap'>
+  <div class='demo'>Site de démonstration réalisé par <a href='../../index.html'>NovaTech AI</a>. Le salon, les tarifs et l’adresse sont des exemples.</div>
+  <header><span class='brand'>Studio Exemple</span><nav><a href='#tarifs'>Tarifs</a><a href='#infos'>Infos</a><a href='#rdv'>Rendez-vous</a></nav></header>
+
+  <div class='hero'>
+    <h1>Votre coiffure, avec soin et sans attente.</h1>
+    <p class='lead'>Coupes, couleurs, soins et coiffures de fête pour femmes, hommes et enfants. Prenez rendez-vous en un geste depuis votre téléphone.</p>
+    <a class='btn' href='#rdv'>Prendre rendez-vous</a>
+  </div>
+
+  <section id='tarifs'>
+    <h2>Nos prestations (prix d’exemple)</h2>
+    <div class='card'>
+      <div class='row'><span>Coupe femme</span><strong>à partir de 5 000 FCFA</strong></div>
+      <div class='row'><span>Coupe homme</span><strong>à partir de 2 000 FCFA</strong></div>
+      <div class='row'><span>Coupe enfant</span><strong>à partir de 1 500 FCFA</strong></div>
+      <div class='row'><span>Tresses et nattes</span><strong>à partir de 8 000 FCFA</strong></div>
+      <div class='row'><span>Coloration</span><strong>à partir de 10 000 FCFA</strong></div>
+      <div class='row'><span>Soin du cuir chevelu</span><strong>à partir de 4 000 FCFA</strong></div>
+    </div>
+  </section>
+
+  <section id='pourquoi'>
+    <h2>Pourquoi nous choisir</h2>
+    <div class='grid'>
+      <div class='card'><h3>Sur rendez-vous</h3><p class='small'>Un créneau réservé, pas d’attente.</p></div>
+      <div class='card'><h3>Produits de qualité</h3><p class='small'>Des soins adaptés à chaque type de cheveux.</p></div>
+      <div class='card'><h3>Ambiance détendue</h3><p class='small'>Un lieu propre et accueillant pour toute la famille.</p></div>
+    </div>
+  </section>
+
+  <section id='infos'>
+    <h2>Horaires et adresse</h2>
+    <div class='card'>
+      <div class='row'><span>Lundi au samedi</span><strong>8h30 à 19h00</strong></div>
+      <div class='row'><span>Dimanche</span><strong>Fermé</strong></div>
+      <p class='small' style='margin-top:10px'>Adresse d’exemple : 5 rue de l’Exemple, centre-ville.</p>
+    </div>
+  </section>
+
+  <section id='rdv'>
+    <h2>Prendre rendez-vous</h2>
+    <p class='small' style='margin-bottom:14px'>Appuyez sur le bouton : un message prêt à envoyer s’ouvre dans WhatsApp. Dans cette démonstration, il est envoyé à NovaTech AI.</p>
+    <a class='btn' href='https://wa.me/23564061737?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20au%20salon%20%28d%C3%A9monstration%20NovaTech%20AI%29.'>Prendre rendez-vous sur WhatsApp</a>
+  </section>
+
+  <footer>Démonstration NovaTech AI : un site pour votre salon, avec prise de rendez-vous. <a href='../../index.html'>En savoir plus</a></footer>
+</div>
+</body>
+</html>
